@@ -1,0 +1,30 @@
+---
+# This file contains default variables for the Ansible playbook used to deploy the home lab.
+# Modify these variables as needed for your environment.
+
+######################### Global settings #########################
+debug_mode: false  # Set to true to enable to enable visibility container deployment files
+
+
+######################### Control flow #########################
+deploy_passive_income: true  # Set to true to deploy passive income network (isolated network for passive income services)
+
+
+######################### Passive income #########################
+passive_income_network_name: passive_income_network_isolated
+passive_income_network_subnet: 172.99.3.0/24
+
+### Bitping
+bitping_data_path: /var/docker_data/passive_income/bitping
+
+### Earnapp
+earnapp_data_path: /var/docker_data/passive_income/earnapp
+
+### Mysterium Node
+mysterium_node_data_path: /var/docker_data/passive_income/mysterium
+
+### Traffmonetizer
+traffmonetizer_images:
+  x86_64: "traffmonetizer/cli_v2:latest"
+  aarch64: "traffmonetizer/cli_v2:arm64v8"
+  armv7l: "traffmonetizer/cli_v2:arm32v7"
